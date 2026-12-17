@@ -1,6 +1,7 @@
 # Changelog
 
 ### 17/12/2026
+* MIT license for the code.
 * This repository: the code of the video, how it was made and the whole conversation, in Spanish and in English.
   The paths of the original computer are out of the code, and the encoder and the typeface can be changed.
 * Final renders at 1080p60 (360 MB, 23 minutes) and 4K60 (715 MB, 57 minutes), with finer sculptures for 4K.

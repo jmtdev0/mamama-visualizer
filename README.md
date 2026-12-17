@@ -166,9 +166,9 @@ the correction of the flashes only fits the run it was measured on: that is why 
 `check_flash.py --even` writes it in `work/exposure.npy`, and the renderer reads it from there. In a test from a clean
 copy, one round brought the last sprint down from 7.5 flashes a second to 3.
 
-## Rights
+## License
 
-"Mamama" belongs to DJ Timmy Pizza, all rights reserved. Neither the song nor anything taken from it, such as the
-separated instruments or the list of notes, is in this repository.
+MIT, see [LICENSE](LICENSE).
 
-The code has no licence yet.
+It does not cover the song. "Mamama" belongs to DJ Timmy Pizza, all rights reserved. Neither the song nor anything taken
+from it, such as the separated instruments or the list of notes, is in this repository.
