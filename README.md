@@ -6,8 +6,9 @@ A three-minute flight through an endless tunnel of balls that plays every sound 
 The code in this repository draws everything on screen: no footage, no AI-generated images and no downloaded 3D models.
 Only the song and the typeface, Arial Black, come from outside.
 
-It was made in three days of conversation. jmtdev0 had the ideas and the ear, and Claude Opus 5.5 wrote the code. The
-whole chat is here, [in English](docs/chat.md) and [in the original Spanish](docs/chat.es.md).
+It was made in three days of conversation. jmtdev0 had the ideas and the good ear, GPT-6.3 Astra
+[listened to the song](#what-astra-heard), and Claude Opus 5.5 wrote the code. The whole chat is here,
+[in English](docs/chat.md) and [in the original Spanish](docs/chat.es.md).
 
 ![Sixteen frames of the video, each one with a different world made of balls](docs/images/worlds.jpg)
 
@@ -31,6 +32,40 @@ The video is not public yet. It will be linked here when it is.
 | Hi-hats, 405 hits | Handfuls of balls light up, and the popcorn pops |
 | Voices | The crowd of eyes blinks with the squeaky one at 1:17, and the mouth of the robot at 2:23 is the waveform of the other |
 | The noise that rises from 0:40 | A thermometer climbs from 44 to 100 degrees while a wooden spoon stirs the balls |
+
+## What Astra heard
+
+Claude cannot hear, so the first thing jmtdev0 asked for was a model that can. GPT-6.3 Astra, by OpenAI, takes audio
+natively: the song reaches it as sound, not as text or as a list of measurements. It listened to the whole track through
+the Codex CLI, with orders to judge only by ear and to say so if it could not hear.
+
+It described drum and bass and jungle with breakcore, chiptune and hardcore in it, at about 174 BPM, that "sounds like an
+arcade machine being pushed beyond its operating limits". Its map of the song became the map of the video:
+
+| Moment | What Astra heard | What happens in the video |
+|---|---|---|
+| 0:55.2 | The wait before the first drop. It suggests "a brief blackout" | The countdown reaches zero on dark balls, and everything blows up |
+| 1:17.2 | A comic interruption with a tiny voice, "almost laughing or talking" | Thousands of eyes look at the camera and blink with it |
+| 2:01.4 | The drums fall away: "floating, flying, falling through space" | Gravity disappears, and the balls become planets |
+| 2:23.0 | A robotic voice that seems to say "We are here". It suggests holding a face | The tunnel becomes the face of a robot, and its mouth is the waveform of that voice |
+| 2:24.8 | The final drop, the place for "the largest visual reveal" | A flight through worlds inside balls |
+| 2:46.0 | A shout that sounds like "Gimme!", good for a visual punchline | The claw of a machine takes the rubber duck |
+| 2:56.8 | An abrupt end: cut to black | Black, and two eyes that blink |
+
+Claude then measured the song to put every hit on its frame, and the two agree almost everywhere: of the 23 changes of
+section that Astra marked by ear, 19 are within a tenth of a second. The measurements corrected three things:
+
+- The beat comes back from the comic stop at 1:18.3, not at 1:19.0.
+- The tempo is not the same to the end: the last drop speeds up from 174 to 180 BPM.
+- After the pause at 2:35, the kick is back at 2:35.8. Astra put the return of the groove at 2:37.5, and the video was
+  just as late until jmtdev0 noticed.
+
+Two days later Astra listened again, to find a sound that jmtdev0 could hum but not name: "as if you hit a metal panel".
+It said, with 85% confidence, that it was a metallic snare on top of some of the kicks. The separated drums agreed, and
+since then the cat plays it.
+
+Its complete analysis is in [docs/astra.md](docs/astra.md), with the briefs it received and every time compared with the
+measured one.
 
 ## How it was made
 
@@ -76,7 +111,7 @@ What we learned on the way:
 | Reasoning effort | Medium for the first 20 seconds of video, max from there on |
 | Conversation | 47 messages from jmtdev0, 8 of them spoken, over about nine hours of work in three days, renders included |
 | Output | About 900,000 tokens, reasoning included, and 542 tool calls |
-| Listening | GPT-6.3 Astra through the Codex CLI, twice: once for the whole track and once for the metal panel. Its briefs and answers are in [docs/astra.md](docs/astra.md) |
+| Listening | GPT-6.3 Astra through the Codex CLI, at medium effort, twice: [what it heard](#what-astra-heard) |
 | Instruments | Demucs (`htdemucs_ft`) separates drums, bass, voices and the rest |
 
 ### The render

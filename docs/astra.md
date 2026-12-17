@@ -8,10 +8,10 @@ both answers with its own measurements of the separated instruments.
 codex exec -m gpt-6.3-astra -s read-only --skip-git-repo-check --json -C FOLDER -o FOLDER/analysis.md - < prompt.md
 ```
 
-1. [The whole track](#1-the-whole-track): it became the map of the video. The measurements only corrected the tempo of
-   the last drop, which speeds up from 174 to 180 BPM.
+1. [The whole track](#1-the-whole-track): it became the map of the video.
 2. [The metal panel](#2-the-metal-panel): jmtdev0 could hum a sound but not name it. It was the snare, and since then the
    cat plays it.
+3. [How close it was](#3-how-close-it-was): its times by ear next to the measured ones.
 
 ## 1. The whole track
 
@@ -480,3 +480,36 @@ These are tempo-based estimates anchored to listening, with moderate confidence 
 3. **Open hi-hat or crash — 5%.** Metallic, but considerably more hissy and less like a solid panel being struck.
 
 **My verdict:** You're probably hearing the snare and kick striking together. The snare supplies the metal-panel sound.
+
+## 3. How close it was
+
+The changes of section as Astra marked them by ear, next to the ones measured on the separated instruments. It asked to
+allow 0.3 to 0.5 seconds of error; 19 of the 23 are within a tenth of a second.
+
+| Section | By ear | Measured | Difference | |
+|---|---|---|---|---|
+| Opening motif | 0:00 | 0:00.00 | 0.00 s |  |
+| Bass introduction | 0:11.0 | 0:11.08 | -0.08 s |  |
+| Melodic development | 0:22.1 | 0:22.12 | -0.02 s |  |
+| Escalation | 0:33.1 | 0:33.15 | -0.05 s |  |
+| Build reset | 0:44.1 | 0:44.19 | -0.09 s |  |
+| Final build | 0:49.7 | 0:49.70 | 0.00 s |  |
+| Drop preparation | 0:55.2 | 0:55.22 | -0.02 s |  |
+| First drop | 0:55.6 | 0:55.57 | +0.03 s |  |
+| Drop continuation | 1:06.2 | 1:06.26 | -0.06 s |  |
+| Comic interruption | 1:17.2 | 1:17.29 | -0.09 s |  |
+| Beat return | 1:19.0 | 1:18.33 | +0.67 s | The first kick after the stop |
+| Sustained assault | 1:28.3 | 1:28.33 | -0.03 s |  |
+| Lead variation | 1:39.3 | 1:39.36 | -0.06 s |  |
+| Second peak | 1:50.3 | 1:50.40 | -0.10 s |  |
+| Melodic breakdown | 2:01.4 | 2:01.43 | -0.03 s |  |
+| Melodic rebuild | 2:12.4 | 2:12.47 | -0.07 s |  |
+| Transition build | 2:20.7 | 2:20.74 | -0.04 s |  |
+| Robotic vocal break | 2:23.0 | 2:22.72 | +0.28 s | The voice begins |
+| Final drop | 2:24.8 | 2:24.76 | +0.04 s |  |
+| Final-drop variation | 2:35.0 | 2:35.42 | -0.42 s | The last kick before the pause does sound at 2:35.0 |
+| Final drive | 2:37.5 | 2:38.09 | -0.59 s | The drums had been back since 2:35.8 |
+| Vocal punctuation | 2:46.0 | 2:46.09 | -0.09 s |  |
+| Final sprint | 2:46.8 | 2:46.76 | +0.04 s |  |
+
+It also found the tempo "remarkably stable". It is, at 173.99 BPM, until 2:24.76: the last drop runs at 180.
