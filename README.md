@@ -1,7 +1,7 @@
 # Mamama
 
 A three-minute flight through an endless tunnel of balls that plays every sound of
-["Mamama"](https://soundcloud.com/djtimmypizza/mamama), by DJ Timmy Pizza.
+["Mamama"](https://soundcloud.com/djtimmypizza/mamama), by DJ Timmy Pizza. **[Watch it on YouTube](https://www.youtube.com/watch?v=r7lzCviVgSQ)**, in 4K.
 
 The code in this repository draws everything on screen: no footage, no AI-generated images and no downloaded 3D models.
 Only the song and the typeface, Arial Black, come from outside.
@@ -20,8 +20,7 @@ of the taco.</sub>
 > flashes a second or fewer, but that comes from a home-made test (`check_flash.py`), not from a certified one. The video
 > opens with seven seconds of warning about flashing lights and the spinning camera.
 
-The video is not public yet. It will be linked here when it is. Times on this page are those of the song: in the video
-they come seven seconds later, after the warning.
+Times on this page are those of the song: in the video they come seven seconds later, after the warning.
 
 ## What plays what
 

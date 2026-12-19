@@ -1,6 +1,7 @@
 # Changelog
 
 ### 19/12/2026
+* The video is public on YouTube, and the README links it: https://www.youtube.com/watch?v=r7lzCviVgSQ
 * The video opens with seven seconds of warning about flashing lights and the spinning camera (`warning.py`). The card
   is drawn on its own and put in front of the finished video, whose frames are copied as they are, and the song starts
   seven seconds later. The warning sign is drawn with shapes, like everything else.
