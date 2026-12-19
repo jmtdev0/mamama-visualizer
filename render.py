@@ -806,18 +806,11 @@ def main():
         return
     first, last = round(args.start * config.FPS), round(args.end * config.FPS)
     path = config.OUTPUT_DIR / f"{args.name}.mp4"
-    quick = args.draft or args.preview
-    if config.ENCODER == "hevc_nvenc":
-        quality = ["-rc", "vbr", *(("-preset", "p4", "-cq", "24") if quick else ("-preset", "p7", "-cq", "19", "-multipass", "fullres")), "-b:v", "0"]
-    else:
-        quality = ["-preset", "fast" if quick else "medium", "-crf", "24" if quick else "18"]
     encoder = subprocess.Popen(
         [config.FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{config.WIDTH}x{config.HEIGHT}", "-r", str(config.FPS), "-i", "-",
          "-ss", f"{first / config.FPS}", "-i", str(config.MUSIC_FILE), "-map", "0:v", "-map", "1:a", "-vf",
-         "vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"
-         "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709", "-c:v", config.ENCODER,
-         *quality, "-tag:v", "hvc1", "-c:a", "aac", "-b:a", "256k", "-af", "apad", "-t", f"{(last - first) / config.FPS}",
+         "vflip," + config.PICTURE, *config.encoder(args.draft or args.preview), "-tag:v", "hvc1", "-c:a", "aac", "-b:a", "256k", "-af", "apad", "-t", f"{(last - first) / config.FPS}",
          "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
     for number in range(first, last):
         encoder.stdin.write(renderer.frame(number))

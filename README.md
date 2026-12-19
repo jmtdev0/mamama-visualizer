@@ -17,9 +17,11 @@ race, the glutton, the disco, pizza planet, the spiral, the robot, rainbow cubes
 of the taco.</sub>
 
 > **Photosensitivity:** the video moves fast, spins and has strong colours from start to finish. It stays at three
-> flashes a second or fewer, but that comes from a home-made test (`check_flash.py`), not from a certified one.
+> flashes a second or fewer, but that comes from a home-made test (`check_flash.py`), not from a certified one. The video
+> opens with seven seconds of warning about flashing lights and the spinning camera.
 
-The video is not public yet. It will be linked here when it is.
+The video is not public yet. It will be linked here when it is. Times on this page are those of the song: in the video
+they come seven seconds later, after the warning.
 
 ## What plays what
 
@@ -127,8 +129,8 @@ What we learned on the way:
 
 - **Computer:** NVIDIA GeForce RTX 5070 (12 GB, driver 610.88), AMD Ryzen 5 7600X, 64 GB of RAM, Windows 11, Python 3.13
   and FFmpeg 7.1.1.
-- **Video:** 2:59 at 60 frames a second, 10,722 frames. HEVC through NVENC (preset p7, constant quality 19, two passes),
-  BT.709, and the sound in AAC at 256 kb/s.
+- **Video:** 2:59 at 60 frames a second, 10,722 frames, after 7 seconds of warning. HEVC through NVENC (preset p7,
+  constant quality 19, two passes), BT.709, and the sound in AAC at 256 kb/s.
 - **Each frame** is the average of 28 complete pictures, each with a slightly different instant, lens point and pixel
   offset. Motion blur, depth of field, soft shadows and smooth edges all come from there.
 - **Physics:** 9,000 balls and 7 giant ones, 240 steps a second, about four minutes on the processor. Its result takes
@@ -149,6 +151,7 @@ What we learned on the way:
 | `worlds.py` | How every section looks: the skin, shape and colour of each ball, and the lights |
 | `shaders.py`, `render.py` | The OpenGL renderer: 11 shapes and 28 skins for the balls, painted with formulas (only the numbers come from a typeface) |
 | `check_sync.py`, `check_flash.py` | Does the picture move with the music? Does it flash too much? |
+| `warning.py` | The warning card, put in front of the finished video without encoding it again |
 | `config.py` | Paths and sizes |
 
 ## Run it
@@ -188,9 +191,13 @@ Then, in this order:
 | `python check_flash.py output/draft.mp4 --even` | 10 s |
 | The last two again, until the test finds nothing over three | one or two rounds |
 | `python render.py --name mamama` (add `--uhd` for 4K) | 23 min 30 s (57 min) |
+| `python warning.py output/mamama.mp4` | 20 s (1 min for 4K) |
 
 > **The first draft is not safe for photosensitive people.** Until it is corrected, the picture can flash seven times a
 > second.
+
+The last step writes `output/mamama_warning.mp4`: the card, then the video with its frames copied as they are, and the
+song seven seconds later. `python warning.py --still` saves the card as a picture.
 
 To try a moment without drawing the whole video, `python render.py --stills 41 58.8 95.8` saves pictures of those
 seconds, and `--start 88 --end 98` draws only that part.

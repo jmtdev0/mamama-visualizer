@@ -1,5 +1,11 @@
 # Changelog
 
+### 19/12/2026
+* The video opens with seven seconds of warning about flashing lights and the spinning camera (`warning.py`). The card
+  is drawn on its own and put in front of the finished video, whose frames are copied as they are, and the song starts
+  seven seconds later. The warning sign is drawn with shapes, like everything else.
+* The encoder's settings live in `config.py`, shared by the video and the card.
+
 ### 17/12/2026
 * MIT license for the code.
 * What Astra heard has its own section, with its times by ear next to the measured ones.
